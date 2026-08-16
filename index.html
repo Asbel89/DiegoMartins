@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diego Martins | Psicólogo</title>
+<meta name="description" content="Psicólogo com atuação clínica e organizacional. Saúde mental, desenvolvimento humano, treinamento e qualidade de vida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --ink: #1f2a26;
+    --muted: #5b6b64;
+    --accent: #2e7d67;
+    --accent-dark: #1f5b4b;
+    --accent-soft: #e3f0eb;
+    --line: #e2e9e6;
+    --shadow: 0 10px 30px rgba(31, 42, 38, .08);
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: 'Lora', Georgia, serif; line-height: 1.25; }
+  .container { width: min(1100px, 92%); margin-inline: auto; }
+
+  /* Nav */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { font-family: 'Lora', serif; font-weight: 600; font-size: 1.15rem; color: var(--accent-dark); text-decoration: none; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent); color: #fff !important; padding: 8px 18px; border-radius: 999px; }
+  .nav-cta:hover { background: var(--accent-dark); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* Hero */
+  .hero { padding: 96px 0 80px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; top: -120px; right: -120px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(46,125,103,.14), transparent 70%);
+  }
+  .hero-inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; position: relative; }
+  @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; gap: 40px; } }
+  .eyebrow {
+    display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin-bottom: 18px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.tagline { font-size: 1.15rem; color: var(--muted); margin-bottom: 34px; max-width: 34em; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-block; padding: 14px 28px; border-radius: 999px;
+    font-weight: 600; font-size: .95rem; text-decoration: none; transition: .2s; border: none; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  .btn-ghost { background: transparent; color: var(--accent-dark); border: 1.5px solid var(--accent); }
+  .btn-ghost:hover { background: var(--accent-soft); transform: translateY(-2px); }
+  .card-photo {
+    background: linear-gradient(150deg, var(--accent), var(--accent-dark));
+    color: #fff; border-radius: var(--radius); padding: 48px 36px; text-align: center;
+    box-shadow: var(--shadow); position: relative;
+  }
+  .avatar {
+    width: 128px; height: 128px; margin: 0 auto 20px; border-radius: 50%;
+    background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center;
+    overflow: hidden; border: 3px solid rgba(255,255,255,.5);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .card-photo h3 { font-size: 1.4rem; margin-bottom: 6px; }
+  .card-photo p { opacity: .92; font-size: .95rem; }
+  .card-photo .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+  .badges span {
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3);
+    padding: 5px 12px; border-radius: 999px; font-size: .78rem;
+  }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  .section-label {
+    font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 20px; }
+  .section-intro { color: var(--muted); max-width: 46em; margin-bottom: 44px; }
+
+  /* Temas */
+  .topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  @media (max-width: 1000px) { .topics { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .topics { grid-template-columns: 1fr; } }
+  .topic-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column;
+  }
+  .topic-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .topic-card .emoji { font-size: 2.2rem; line-height: 1; margin-bottom: 14px; }
+  .topic-card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .topic-card p { color: var(--muted); font-size: .92rem; flex: 1; }
+  .topic-card .src {
+    margin-top: 16px; font-size: .72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--accent);
+  }
+
+  /* Quiz */
+  .quiz-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 40px; box-shadow: var(--shadow); max-width: 720px;
+  }
+  .quiz-q { margin-bottom: 26px; }
+  .quiz-q p { font-weight: 600; margin-bottom: 12px; }
+  .quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .quiz-opts input { display: none; }
+  .quiz-opts label {
+    padding: 10px 22px; border: 1.5px solid var(--line); border-radius: 999px;
+    cursor: pointer; font-size: .92rem; font-weight: 500; color: var(--muted); transition: .2s;
+  }
+  .quiz-opts label:hover { border-color: var(--accent); color: var(--accent); }
+  .quiz-opts input:checked + label { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .quiz-result {
+    display: none; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line);
+  }
+  .quiz-result.show { display: block; animation: fadeIn .4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .quiz-result h3 { font-size: 1.35rem; color: var(--accent-dark); margin-bottom: 12px; }
+  .quiz-result p { color: var(--muted); margin-bottom: 12px; }
+  .quiz-disclaimer {
+    font-size: .85rem; font-style: italic; background: var(--accent-soft);
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; color: var(--accent-dark) !important;
+  }
+
+  /* Sobre */
+  .sobre { background: var(--surface); border-block: 1px solid var(--line); }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 860px) { .sobre-grid { grid-template-columns: 1fr; } }
+  .sobre-grid p { color: var(--muted); margin-bottom: 16px; }
+  .quote {
+    border-left: 3px solid var(--accent); padding: 6px 0 6px 22px;
+    font-family: 'Lora', serif; font-style: italic; font-size: 1.15rem; color: var(--accent-dark);
+  }
+
+  /* Áreas */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .card .icon {
+    width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+  }
+  .card .icon svg { width: 24px; height: 24px; stroke: var(--accent); }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .93rem; }
+
+  /* Formação */
+  .formacao { background: var(--surface); border-block: 1px solid var(--line); }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; padding: 0 0 34px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -28px; top: 6px; width: 14px; height: 14px;
+    border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-item h3 { font-size: 1.15rem; }
+  .tl-item .inst { color: var(--accent-dark); font-weight: 600; font-size: .95rem; margin: 4px 0 2px; }
+  .tl-item .period { color: var(--muted); font-size: .88rem; }
+
+  /* Contato */
+  .contato-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 44px; align-items: start; }
+  @media (max-width: 860px) { .contato-grid { grid-template-columns: 1fr; } }
+  .contact-card {
+    background: linear-gradient(150deg, var(--accent), var(--accent-dark));
+    color: #fff; border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow);
+  }
+  .contact-card h3 { font-size: 1.4rem; margin-bottom: 12px; }
+  .contact-card p { opacity: .92; margin-bottom: 24px; }
+  .contact-item { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .contact-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .contact-item a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
+  .contact-item a:hover { border-bottom-color: #fff; }
+  form { display: grid; gap: 16px; }
+  .field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+  .field input, .field textarea {
+    width: 100%; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px;
+    font: inherit; background: var(--surface); color: var(--ink); transition: border .2s;
+  }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .field textarea { min-height: 130px; resize: vertical; }
+  .form-note { font-size: .82rem; color: var(--muted); }
+  #formStatus { display: none; padding: 12px 16px; border-radius: 10px; font-size: .9rem; }
+  #formStatus.ok { display: block; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent); }
+  #formStatus.err { display: block; background: #fdecea; color: #b3261e; border: 1px solid #f5c2c0; }
+
+  footer { background: var(--surface); border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding: 64px 0 48px; }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-brand { font-family: 'Lora', serif; font-weight: 600; font-size: 1.2rem; color: var(--accent-dark); display: block; margin-bottom: 12px; }
+  .footer-grid p { max-width: 26em; }
+  .footer-grid h4 { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; }
+  .footer-grid ul { list-style: none; display: grid; gap: 10px; }
+  .footer-grid ul li a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-grid ul li a:hover { color: var(--accent); }
+  .footer-contact li { display: flex; gap: 10px; align-items: center; }
+  .footer-contact li a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-contact li a:hover { color: var(--accent); }
+  .footer-contact svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+  .footer-bottom { border-top: 1px solid var(--line); padding: 22px 0; text-align: center; font-size: .84rem; }
+
+  /* WhatsApp flutuante */
+  .whatsapp-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 60;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, .4); transition: transform .2s, box-shadow .2s;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 26px rgba(37, 211, 102, .55); }
+  .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; }
+  @media (max-width: 560px) { .whatsapp-float { bottom: 18px; right: 18px; width: 54px; height: 54px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#inicio">Diego Martins</a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#areas">Áreas de atuação</a>
+        <a href="#temas">Temas</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#formacao">Formação</a>
+        <a href="#contato" class="nav-cta">Contato</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Psicólogo</span>
+        <h1>Saúde mental e <span>desenvolvimento humano</span> no cuidado individual e nas organizações.</h1>
+        <p class="tagline">Psicólogo com atuação clínica e interesse no desenvolvimento humano também no contexto organizacional. Cuidado com a saúde mental e ambientes mais conscientes caminham juntos — no setting terapêutico e nas relações de trabalho.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contato">Agendar atendimento</a>
+          <a class="btn btn-ghost" href="#sobre">Conhecer minha atuação</a>
+        </div>
+      </div>
+      <div class="card-photo">
+        <div class="avatar"><img src="foto-de-perfil.png" alt="Foto de perfil de Diego Martins"></div>
+        <h3>Diego Martins</h3>
+        <p>Psicólogo | Saúde Mental e Desenvolvimento Humano | Gestão Estratégica e Pessoas</p>
+        <div class="badges">
+          <span>Psicologia Clínica</span>
+          <span>Psicologia Organizacional</span>
+          <span>Adultos e Idosos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="container">
+    <span class="section-label">Sobre mim</span>
+    <h2 class="section-title">Cuidado baseado em evidências, ética e humanização</h2>
+    <div class="sobre-grid">
+      <div>
+        <p>Na <strong>clínica</strong>, atuo com intervenções estruturadas e baseadas em evidências, com foco na identificação e modificação de padrões de pensamento e comportamento que impactam o bem-estar emocional. Tenho experiência com <strong>adultos e pessoas idosas</strong>, conduzindo atendimentos individuais e intervenções grupais voltadas à promoção de saúde mental, estimulação cognitiva e envelhecimento saudável, priorizando autonomia e qualidade de vida.</p>
+        <p>Paralelamente, trago uma trajetória sólida em <strong>gestão administrativa e liderança</strong>, com experiência na condução de equipes, organização de processos e planejamento estratégico. Essa vivência me permite integrar Psicologia e gestão de pessoas de forma ética, humanizada e orientada a resultados sustentáveis.</p>
+      </div>
+      <div>
+        <p>Entendo a Psicologia como instrumento de transformação individual, relacional e institucional.</p>
+        <p class="quote">Acredito que o cuidado com a saúde mental e a construção de ambientes mais conscientes caminham juntos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="container">
+    <span class="section-label">Especialidades</span>
+    <h2 class="section-title">Áreas de atuação</h2>
+    <p class="section-intro">Tenho especial interesse em atuar onde a saúde mental e o desenvolvimento de pessoas se encontram.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg></div>
+        <h3>Psicologia Clínica</h3>
+        <p>Atendimento individual baseado em evidências para adultos e pessoas idosas.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Psicologia Organizacional</h3>
+        <p>Integração entre Psicologia e gestão de pessoas, orientada a resultados sustentáveis.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h3>Desenvolvimento de Pessoas</h3>
+        <p>Treinamento e desenvolvimento para potencializar competências e crescimento.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+        <h3>Saúde Mental nas Organizações</h3>
+        <p>Construção de ambientes de trabalho mais conscientes e saudáveis.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>Treinamento e Desenvolvimento</h3>
+        <p>Intervenções grupais voltadas à promoção de saúde e bem-estar.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div>
+        <h3>Qualidade de Vida</h3>
+        <p>Promoção de envelhecimento saudável, autonomia e bem-estar emocional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="temas">
+  <div class="container">
+    <span class="section-label">Conteúdos</span>
+    <h2 class="section-title">Temas em psicologia</h2>
+    <p class="section-intro">O que a ciência diz sobre o que mais impacta o seu bem-estar emocional, nos relacionamentos e no trabalho.</p>
+    <div class="topics">
+      <div class="topic-card">
+        <div class="emoji">🧠</div>
+        <h3>Ansiedade</h3>
+        <p>Os transtornos de ansiedade atingem cerca de <strong>301 milhões de pessoas</strong> no mundo (OMS) e o Brasil lidera o ranking global — com ~9,3% da população afetada. A Terapia Cognitivo-Comportamental (TCC) é uma das abordagens com maior evidência científica no tratamento.</p>
+        <span class="src">OMS · Organização Mundial da Saúde</span>
+      </div>
+      <div class="topic-card">
+        <div class="emoji">❤️</div>
+        <h3>Relacionamentos</h3>
+        <p>As pesquisas de John Gottman mostram que a <strong>"proporção mágica" de 5 interações positivas para cada negativa</strong> ajuda a manter relações estáveis. A forma como o casal discute conflitos prevê o futuro da relação melhor do que o próprio conteúdo da discussão.</p>
+        <span class="src">Gottman Institute</span>
+      </div>
+      <div class="topic-card">
+        <div class="emoji">😴</div>
+        <h3>Sono</h3>
+        <p>Adultos precisam de <strong>7 a 9 horas de sono</strong> por noite (National Sleep Foundation). Pessoas privadas de sono reagem até <strong>60% mais</strong> a estímulos negativos, aumentando irritabilidade e o risco de depressão e de doenças cardiovasculares.</p>
+        <span class="src">Walker · UC Berkeley / NSF</span>
+      </div>
+      <div class="topic-card">
+        <div class="emoji">💼</div>
+        <h3>Burnout</h3>
+        <p>O burnout foi reconhecido pela OMS como fenômeno ocupacional em 2019 (CID-11) e o <strong>Brasil é o 2º país com mais casos no mundo</strong> — cerca de 30% dos trabalhadores mostram sinais de esgotamento: exaustão emocional, cinismo e baixa realização profissional.</p>
+        <span class="src">OMS · ISMA-BR</span>
+      </div>
+      <div class="topic-card">
+        <div class="emoji">🪞</div>
+        <h3>Autoestima</h3>
+        <p>Pesquisas de Kristin Neff mostram que a <strong>autocompaixão</strong> — tratar-se com a gentileza que teria com um amigo — reduz sintomas de ansiedade e depressão mais do que a autocrítica. A baixa autoestima é um dos principais fatores de risco para transtornos mentais.</p>
+        <span class="src">Kristin Neff · self-compassion</span>
+      </div>
+      <div class="topic-card">
+        <div class="emoji">🧘</div>
+        <h3>Estresse</h3>
+        <p>O estresse crônico eleva o cortisol e prejudica <strong>memória e imunidade</strong> ao afetar o hipocampo. Estima-se que ~70% da população economicamente ativa do Brasil apresente sintomas de estresse. Pausas, sono e atividade física são protetores comprovados.</p>
+        <span class="src">ISMA-BR</span>
+      </div>
+      <div class="topic-card">
+        <div class="emoji">👨‍👩‍👧</div>
+        <h3>Família</h3>
+        <p>A terapia familiar é eficaz na <strong>redução de recaídas em transtornos</strong> e na melhora da comunicação entre gerações. Segundo a teoria de Bowen, padrões emocionais tendem a se repetir entre gerações da mesma família.</p>
+        <span class="src">Terapia Familiar · Bowen</span>
+      </div>
+      <div class="topic-card">
+        <div class="emoji">💬</div>
+        <h3>Comunicação</h3>
+        <p>Comunicação assertiva e escuta ativa <strong>reduzem conflitos</strong> e aumentam a satisfação nos relacionamentos. O Google Project Aristotle mostrou que a <strong>segurança psicológica</strong> — falar sem medo de punição — é o fator nº 1 de equipes de alto desempenho.</p>
+        <span class="src">Project Aristotle · Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="container">
+    <span class="section-label">Quiz</span>
+    <h2 class="section-title">Quiz de autoconhecimento</h2>
+    <p class="section-intro">O que pode estar pesando na sua rotina? Responda com sinceridade — leva poucos minutos e não há respostas erradas.</p>
+    <div class="quiz-card">
+      <form id="quizForm">
+        <div class="quiz-q">
+          <p>1. Você tem tido dificuldade para relaxar?</p>
+          <div class="quiz-opts">
+            <input type="radio" id="q1sim" name="q1" value="sim"><label for="q1sim">Sim</label>
+            <input type="radio" id="q1nao" name="q1" value="nao"><label for="q1nao">Não</label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <p>2. Sua mente continua trabalhando mesmo quando você tenta descansar?</p>
+          <div class="quiz-opts">
+            <input type="radio" id="q2sim" name="q2" value="sim"><label for="q2sim">Sim</label>
+            <input type="radio" id="q2nao" name="q2" value="nao"><label for="q2nao">Não</label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <p>3. Tem sentido dificuldade para dizer "não"?</p>
+          <div class="quiz-opts">
+            <input type="radio" id="q3sim" name="q3" value="sim"><label for="q3sim">Sim</label>
+            <input type="radio" id="q3nao" name="q3" value="nao"><label for="q3nao">Não</label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <p>4. Tem evitado situações que antes eram normais?</p>
+          <div class="quiz-opts">
+            <input type="radio" id="q4sim" name="q4" value="sim"><label for="q4sim">Sim</label>
+            <input type="radio" id="q4nao" name="q4" value="nao"><label for="q4nao">Não</label>
+          </div>
+        </div>
+        <div class="quiz-q">
+          <p>5. Tem sentido que está carregando responsabilidades demais?</p>
+          <div class="quiz-opts">
+            <input type="radio" id="q5sim" name="q5" value="sim"><label for="q5sim">Sim</label>
+            <input type="radio" id="q5nao" name="q5" value="nao"><label for="q5nao">Não</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Ver meu resultado</button>
+        <div id="quizResult" class="quiz-result">
+          <h3 id="quizTitle"></h3>
+          <p id="quizText"></p>
+          <p class="quiz-disclaimer">Isso não é um diagnóstico. É apenas uma ferramenta de reflexão.</p>
+          <a href="#contato" class="btn btn-primary">Conheça como funciona a terapia</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="formacao" id="formacao">
+  <div class="container">
+    <span class="section-label">Formação acadêmica</span>
+    <h2 class="section-title">Formação e especializações</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <h3>Bacharelado em Psicologia</h3>
+        <div class="inst">Universidade Santa Cecília</div>
+        <div class="period">jan de 2021 – dez de 2025</div>
+      </div>
+      <div class="tl-item">
+        <h3>Pós-graduação Lato Sensu — Psicologia de Trânsito</h3>
+        <div class="inst">UniBF</div>
+        <div class="period">jan de 2026 – jul de 2026</div>
+      </div>
+      <div class="tl-item">
+        <h3>Pós-graduação Lato Sensu — Psicologia Organizacional e do Trabalho</h3>
+        <div class="inst">UniBF</div>
+        <div class="period">mai de 2026 – set de 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container">
+    <span class="section-label">Contato</span>
+    <h2 class="section-title">Vamos conversar</h2>
+    <p class="section-intro">Agende um atendimento ou entre em contato para saber mais sobre o trabalho clínico e organizacional.</p>
+    <div class="contato-grid">
+      <div class="contact-card">
+        <h3>Diego Martins</h3>
+        <p>Psicólogo | Saúde Mental e Desenvolvimento Humano | Gestão Estratégica e Pessoas</p>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:diego.martins@email.com" id="emailLink">diego.martins@email.com</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+5513996319533" id="phoneLink">+55 (13) 99631-9533</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>São Paulo, SP</span>
+        </div>
+      </div>
+      <form id="contactForm">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com">
+        </div>
+        <div class="field">
+          <label for="telefone">Telefone / WhatsApp</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+        </div>
+        <div class="field">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" required placeholder="Conte um pouco sobre o que você procura..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+        <p class="form-note">Ao enviar, sua mensagem abrirá no WhatsApp do profissional.</p>
+        <div id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<a class="whatsapp-float" id="whatsappFloat" href="#" target="_blank" rel="noopener" aria-label="Fale com Diego Martins pelo WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand">Diego Martins</span>
+        <p>Psicólogo | Saúde Mental e Desenvolvimento Humano | Gestão Estratégica e Pessoas. Cuidado ético, humanizado e baseado em evidências — no setting terapêutico e nas relações de trabalho.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#areas">Áreas de atuação</a></li>
+          <li><a href="#temas">Temas em psicologia</a></li>
+          <li><a href="#quiz">Quiz de autoconhecimento</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Especialidades</h4>
+        <ul>
+          <li>Psicologia Clínica</li>
+          <li>Psicologia Organizacional</li>
+          <li>Desenvolvimento de Pessoas</li>
+          <li>Saúde Mental nas Organizações</li>
+          <li>Treinamento e Desenvolvimento</li>
+          <li>Promoção de Qualidade de Vida</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul class="footer-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:diego.martins@email.com" id="footerEmail">diego.martins@email.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+5513996319533" id="footerPhone">+55 (13) 99631-9533</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            <a href="#" id="footerWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>São Paulo, SP</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© <span id="year"></span> Diego Martins · Psicólogo · CRP <span id="crp">00.000</span> · Todos os direitos reservados</div>
+  </div>
+</footer>
+
+<script>
+  const whatsappNumber = '5513996319533';
+  document.getElementById('phoneLink').setAttribute('href', 'tel:+' + whatsappNumber);
+  document.getElementById('footerPhone').setAttribute('href', 'tel:+' + whatsappNumber);
+  const whatsappUrl = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Olá! Vim pelo site e gostaria de mais informações.');
+  document.getElementById('whatsappFloat').setAttribute('href', whatsappUrl);
+  document.getElementById('footerWhatsapp').setAttribute('href', whatsappUrl);
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('quizForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    let sims = 0;
+    let total = 0;
+    const radios = this.querySelectorAll('input[type="radio"]');
+    const groups = {};
+    radios.forEach(function (r) { if (!groups[r.name]) groups[r.name] = true; });
+
+    for (const name in groups) {
+      const checked = this.querySelector('input[name="' + name + '"]:checked');
+      if (!checked) { alert('Responda todas as perguntas para ver o resultado.'); return; }
+      total++;
+      if (checked.value === 'sim') sims++;
+    }
+
+    const title = document.getElementById('quizTitle');
+    const text = document.getElementById('quizText');
+
+    if (sims <= 1) {
+      title.textContent = 'Sua rotina parece estar em equilíbrio.';
+      text.textContent = 'Você marcou ' + sims + ' de ' + total + ' sinais de preocupação. Continue cuidando do seu bem-estar e mantenha espaço para pausas ao longo do dia.';
+    } else if (sims === 2) {
+      title.textContent = 'Vale prestar atenção nos sinais.';
+      text.textContent = 'Você marcou ' + sims + ' de ' + total + ' sinais. Seu resultado sugere que sua rotina pode estar apresentando sinais de sobrecarga.';
+    } else {
+      title.textContent = 'Seu resultado sugere que sua rotina pode estar apresentando sinais de sobrecarga.';
+      text.textContent = 'Você marcou ' + sims + ' de ' + total + ' sinais. Sua mente parece estar trabalhando em excesso, e isso merece cuidado.';
+    }
+
+    document.getElementById('quizResult').classList.add('show');
+    document.getElementById('quizResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const mensagem = document.getElementById('mensagem').value.trim();
+    const status = document.getElementById('formStatus');
+
+    if (!nome || !email || !mensagem) {
+      status.className = 'err';
+      status.textContent = 'Por favor, preencha os campos obrigatórios.';
+      return;
+    }
+
+    const corpo = encodeURIComponent(
+      'Olá! Sou ' + nome + '.\n' +
+      'E-mail: ' + email + '\n' +
+      'Telefone: ' + (telefone || 'Não informado') + '\n\n' +
+      'Mensagem:\n' + mensagem
+    );
+
+    window.open('https://wa.me/' + whatsappNumber + '?text=' + corpo, '_blank');
+    status.className = 'ok';
+    status.textContent = 'Mensagem preparada! O WhatsApp abrirá com seu texto.';
+  });
+</script>
+
+</body>
+</html>
